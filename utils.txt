@@ -1,0 +1,2 @@
+py -m venv venv-aeven
+venv-aeven\Scripts\activate

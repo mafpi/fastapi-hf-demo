@@ -1,0 +1,8 @@
+venv-aeven/
+__pycache__/
+# IDE-specific files
+.idea/
+.vscode/
+
+# Docker files (optional, if you don't want to include them)
+*.env
