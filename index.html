@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Recommender</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .book-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Book Recommender</h1>
+
+    <textarea
+        id="prompt"
+        rows="4"
+        placeholder="Describe the kind of book you want..."
+    ></textarea>
+
+    <br>
+    <button onclick="getRecommendations()">Recommend Books</button>
+
+    <div id="results"></div>
+
+    <script>
+        async function getRecommendations() {
+            const prompt = document.getElementById("prompt").value;
+            const resultsDiv = document.getElementById("results");
+
+            resultsDiv.innerHTML = "<p>Loading...</p>";
+
+            try {
+                const response = await fetch("http://127.0.0.1:8000/recommend", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        prompt: prompt
+                    })
+                });
+
+                const data = await response.json();
+
+                resultsDiv.innerHTML = "";
+
+                data.recommendations.forEach(book => {
+                    resultsDiv.innerHTML += `
+                        <div class="book-card">
+                            <h3>${book.Title}</h3>
+                            <p><strong>Author:</strong> ${book.Authors}</p>
+                            <p><strong>Category:</strong> ${book.Category}</p>
+                            <p>${book.Description}</p>
+                        </div>
+                    `;
+                });
+
+            } catch (error) {
+                resultsDiv.innerHTML = "<p>Error fetching recommendations.</p>";
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

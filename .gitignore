@@ -6,3 +6,6 @@ __pycache__/
 
 # Docker files (optional, if you don't want to include them)
 *.env
+
+# data
+books_data/
